@@ -16,17 +16,17 @@ spec:
     spec:
       containers:
         - name: api
-          image: triage-api:1.0
+          image: triage-api:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
           resources:
             requests:
-              cpu: "16"
-              memory: 64Gi
+              cpu: "100m"
+              memory: 64Mi
             limits:
-              cpu: "16"
-              memory: 64Gi
+              cpu: "250m"
+              memory: 128Mi
           readinessProbe:
             httpGet:
               path: /health
@@ -36,7 +36,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /health
-              port: 8081
+              port: 5000
             initialDelaySeconds: 5
             periodSeconds: 5
             failureThreshold: 2
